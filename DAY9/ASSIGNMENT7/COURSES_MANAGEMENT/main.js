@@ -78,6 +78,17 @@ async function deleteCourse(courseId){
     }
 }
 
+async function getCourseByStatus(status){
+    try{
+        const sql = "SELECT * FROM courses WHERE status = ?"
+        const [rows] = await db.execute(sql, [status])
+        return rows[0]
+    }
+    catch(error){
+        console.log("Error fecting course:", error)
+    }
+}
+
 async function main(){
     try{
         /*
@@ -120,9 +131,16 @@ async function main(){
         */
 
 
+        /*
         //6. delete course
         const count = await deleteCourse(6)
         console.log("Updated Count:", count)
+        */
+
+
+        //7. get course by status
+        const course = await getCourseByStatus("planned")
+        console.log("Course:", course)
     }
     catch(error){
         console.error("Error in main function:", error)
